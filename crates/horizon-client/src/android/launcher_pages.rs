@@ -1727,8 +1727,25 @@ impl Launcher {
                 self.targets.push((disc_r, Action::Discord));
 
                 // 1. Obsidian Minecraft Hero Banner Card with crisp 2px pixel frame & Split Button CTA
-                ui.m3_tonal_card(content_x, card_y, content_w, hero_h, 18.0, true);
-                ui.stroke_rounded(content_x, card_y, content_w, hero_h, 18.0, 2.0, my3_border());
+                ui.m3_tonal_card(content_x, card_y, content_w, hero_h, 20.0, true);
+                ui.stroke_rounded(
+                    content_x,
+                    card_y,
+                    content_w,
+                    hero_h,
+                    20.0,
+                    1.25,
+                    my3_card_border(),
+                );
+                // Small accent rail gives the launch surface a clear visual anchor.
+                ui.rounded(
+                    content_x + 12.0,
+                    card_y + 14.0,
+                    3.0,
+                    (hero_h - 28.0).max(24.0),
+                    1.5,
+                    my3_accent(),
+                );
                 ui.rounded(
                     content_x + 16.0,
                     card_y + 14.0,
@@ -1903,7 +1920,7 @@ impl Launcher {
                 // 2. Jetpack Compose Material You 2-Column Bento Grid:
                 //    Left Bento Card: What's New in 26.3 + integrated Discord & GitHub tonal pills
                 //    Right Bento Card: Mod Loader & Compiler Engine live status + quick actions
-                let bento_gap = 10.0;
+                let bento_gap = 14.0;
                 let has_two_cols = content_w >= 460.0;
                 let left_w = if has_two_cols {
                     ((content_w - bento_gap) * 0.58).floor()
@@ -1916,8 +1933,17 @@ impl Launcher {
                     0.0
                 };
 
-                ui.m3_tonal_card(content_x, bento_y, left_w, bento_h, 10.0, false);
-                ui.stroke_rounded(content_x, bento_y, left_w, bento_h, 10.0, 2.0, my3_border());
+                ui.m3_tonal_card(content_x, bento_y, left_w, bento_h, 14.0, false);
+                ui.stroke_rounded(
+                    content_x,
+                    bento_y,
+                    left_w,
+                    bento_h,
+                    14.0,
+                    1.0,
+                    my3_card_border(),
+                );
+                ui.rounded(content_x + 14.0, bento_y + 12.0, 24.0, 3.0, 1.5, my3_accent());
                 let ver_header = if let Some(ref info) = self.catalog.update_info {
                     format!(
                         "CHANGELOG — MINECRAFT 26.3 • HORIZON ANDROID v{} (DOWNLOADED)",
@@ -2006,8 +2032,17 @@ impl Launcher {
                 // Right Bento Card: Mod Loader & Native Compiler Telemetry
                 if has_two_cols && right_w > 140.0 {
                     let rx = content_x + left_w + bento_gap;
-                    ui.m3_tonal_card(rx, bento_y, right_w, bento_h, 10.0, false);
-                    ui.stroke_rounded(rx, bento_y, right_w, bento_h, 10.0, 2.0, my3_border());
+                    ui.m3_tonal_card(rx, bento_y, right_w, bento_h, 14.0, false);
+                    ui.stroke_rounded(
+                        rx,
+                        bento_y,
+                        right_w,
+                        bento_h,
+                        14.0,
+                        1.0,
+                        my3_card_border(),
+                    );
+                    ui.rounded(rx + 14.0, bento_y + 12.0, 24.0, 3.0, 1.5, my3_accent());
                     ui.rounded(rx + 14.0, bento_y + 10.0, 28.0, 28.0, 8.0, my3_accent_soft());
                     ui.icon(Icon::Terminal, rx + 20.0, bento_y + 16.0, 16.0, my3_accent());
                     let rt_hdr = ui.fit_text(
