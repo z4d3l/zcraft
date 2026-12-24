@@ -1289,6 +1289,27 @@ impl Launcher {
         let active_th = horizon_client::ui_theme::active_theme();
         ui.draw_theme_background(0.0, 0.0, w, h, &active_th);
 
+        // Zcraft dashboard chrome: one quiet surface unifies the brand, editor shortcut,
+        // and account selector without changing any of their hit targets or actions.
+        let header_rect = [8.0, 4.0, (w - 16.0).max(0.0), 48.0];
+        ui.rounded(
+            header_rect[0],
+            header_rect[1],
+            header_rect[2],
+            header_rect[3],
+            12.0,
+            my3_surface(),
+        );
+        ui.stroke_rounded(
+            header_rect[0],
+            header_rect[1],
+            header_rect[2],
+            header_rect[3],
+            12.0,
+            1.0,
+            my3_card_border(),
+        );
+
         // ---- Top Header Bar (brand lockup ... account pill) ----
         ui.horizon_logo(18.0, 12.0, 28.0);
         let account_name = self
@@ -1386,8 +1407,16 @@ impl Launcher {
             188.0
         };
         let rail_h = (h - 66.0).max(40.0);
-        ui.m3_tonal_card(6.0, 56.0, sidebar_w - 8.0, rail_h, 10.0, false);
-        ui.stroke_rounded(6.0, 56.0, sidebar_w - 8.0, rail_h, 10.0, 2.0, my3_border());
+        ui.rounded(8.0, 58.0, sidebar_w - 16.0, rail_h, 12.0, my3_surface());
+        ui.stroke_rounded(
+            8.0,
+            58.0,
+            sidebar_w - 16.0,
+            rail_h,
+            12.0,
+            1.0,
+            my3_card_border(),
+        );
         let nav_start_y = 62.0;
         let nav_step = ((h - nav_start_y - 12.0) / Page::ALL.len() as f32).clamp(32.0, 48.0);
         let nav_h = (nav_step - 4.0).clamp(28.0, 44.0);
@@ -1435,15 +1464,15 @@ impl Launcher {
             sidebar_w - 24.0,
             pill_draw_h,
             nav_pill_r,
-            2.0,
-            my3_accent(),
+            1.0,
+            color::with_alpha(my3_accent(), 0.34),
         );
         ui.rounded(
             12.0,
             pill_draw_y + 6.0,
-            3.5,
+            4.0,
             (pill_draw_h - 12.0).max(10.0),
-            1.5,
+            2.0,
             my3_accent(),
         );
 
